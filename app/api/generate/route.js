@@ -1,6 +1,7 @@
 import { runActor } from '../../../lib/apify';
 import { parseInstagramInput, proxied } from '../../../lib/instagram';
 import { readOffersFromImages, guessFromCaptions } from '../../../lib/prestations';
+import { ficheInterne } from '../../../lib/fiches-internes';
 
 export const maxDuration = 60;
 export const dynamic = 'force-dynamic';
@@ -53,8 +54,12 @@ export async function POST(req) {
     const avantApres = storyImgs(pick(AVANT_APRES)).slice(0, 12).map(proxied);
 
     // 3. Prestations : lecture IA des stories tarifs, sinon déduction depuis les légendes.
-    let offers = await readOffersFromImages(tarifRaw).catch(() => null);
-    let source = 'ia';
+    let offers = ficheInterne(p.username);
+    let source = 'interne';
+    if (!offers) {
+      offers = await readOffersFromImages(tarifRaw).catch(() => null);
+      source = 'ia';
+    }
     if (!offers) {
       offers = guessFromCaptions([...posts.map((x) => x.caption), ...rows.map((h) => h.title || ''), featured?.caption || '']);
       source = offers.prestations.length ? 'legendes' : 'aucune';

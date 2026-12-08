@@ -89,7 +89,7 @@ function Preview({ data, onBack }) {
   const [ocr, setOcr] = useState(null);
 
   useEffect(() => {
-    if (data.prestationsSource === 'ia' || !data.tarifImages?.length) return;
+    if (['ia', 'interne'].includes(data.prestationsSource) || !data.tarifImages?.length) return;
     let cancelled = false;
     setOcr({ done: 0, total: data.tarifImages.length });
     readOffersInBrowser(data.tarifImages, (done, total) => !cancelled && setOcr({ done, total }))
@@ -162,6 +162,9 @@ function Preview({ data, onBack }) {
           )}
           {!ocr && source === 'aucune' && (
             <p className="note">On n'a pas trouvé tes tarifs. Tu pourras les ajouter en 1 minute.</p>
+          )}
+          {source === 'interne' && (
+            <p className="note">Offres reprises de tes stories « Tarif » par l'équipe Wulu. Vérifie avant de publier.</p>
           )}
           {source === 'ia' && (
             <p className="note">Lu dans tes stories « Tarif ». Vérifie avant de publier.</p>
