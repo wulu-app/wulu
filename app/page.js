@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { readOffersInBrowser } from '../lib/ocr-offers';
 
 const THEMES = {
   clean: { label: 'Clean girl', bg: '#F7F1EC', card: '#FFFFFF', ink: '#2A1E19', muted: '#6E5D55', accent: '#2A1E19', onAccent: '#F7F1EC', head: 'Fraunces, serif', radius: '18px' },
@@ -82,6 +83,29 @@ export default function Home() {
 function Preview({ data, onBack }) {
   const [themeKey, setThemeKey] = useState('clean');
   const [prestations, setPrestations] = useState(data.prestations || []);
+  const [options, setOptions] = useState(data.options || []);
+  const [notes, setNotes] = useState(data.notes || []);
+  const [source, setSource] = useState(data.prestationsSource);
+  const [ocr, setOcr] = useState(null);
+
+  useEffect(() => {
+    if (data.prestationsSource === 'ia' || !data.tarifImages?.length) return;
+    let cancelled = false;
+    setOcr({ done: 0, total: data.tarifImages.length });
+    readOffersInBrowser(data.tarifImages, (done, total) => !cancelled && setOcr({ done, total }))
+      .then((offers) => {
+        if (cancelled) return;
+        setOcr(null);
+        if (offers.prestations.length) {
+          setPrestations(offers.prestations);
+          setOptions(offers.options);
+          setNotes(offers.notes);
+          setSource('ocr');
+        }
+      })
+      .catch(() => !cancelled && setOcr(null));
+    return () => { cancelled = true; };
+  }, [data]);
   const [showTarifs, setShowTarifs] = useState(false);
   const t = THEMES[themeKey];
   const style = {
@@ -127,13 +151,19 @@ function Preview({ data, onBack }) {
 
         <section id="prestations">
           <h2>Prestations</h2>
-          {data.prestationsSource === 'legendes' && (
+          {ocr && (
+            <p className="note" aria-live="polite">Lecture de tes stories « Tarif »… {ocr.done}/{ocr.total}</p>
+          )}
+          {!ocr && source === 'ocr' && (
+            <p className="note">Offres créées depuis tes stories « Tarif ». Vérifie les prix avant de publier.</p>
+          )}
+          {!ocr && source === 'legendes' && (
             <p className="note">Prestations devinées d'après tes posts. Vérifie et ajoute tes prix.</p>
           )}
-          {data.prestationsSource === 'aucune' && (
+          {!ocr && source === 'aucune' && (
             <p className="note">On n'a pas trouvé tes tarifs. Tu pourras les ajouter en 1 minute.</p>
           )}
-          {data.prestationsSource === 'ia' && (
+          {source === 'ia' && (
             <p className="note">Lu dans tes stories « Tarif ». Vérifie avant de publier.</p>
           )}
           <ul className="presta">
@@ -170,19 +200,19 @@ function Preview({ data, onBack }) {
               );
             })}
           </ul>
-          {data.options?.length > 0 && (
+          {options.length > 0 && (
             <div className="options">
               <h3>Options</h3>
               <ul>
-                {data.options.map((o, i) => (
+                {options.map((o, i) => (
                   <li key={i}><span>{o.nom}</span><strong>{o.prix != null ? `+${o.prix} €` : '—'}</strong></li>
                 ))}
               </ul>
             </div>
           )}
-          {data.notes?.length > 0 && (
+          {notes.length > 0 && (
             <ul className="conditions">
-              {data.notes.map((n, i) => <li key={i}>{n}</li>)}
+              {notes.map((n, i) => <li key={i}>{n}</li>)}
             </ul>
           )}
           {data.tarifImages.length > 0 && (
