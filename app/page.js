@@ -94,8 +94,15 @@ function Preview({ data, onBack }) {
     .filter((g) => { const k = (g.caption || '') + '|' + (g.img || '').split('%3F')[0]; if (seen.has(k)) return false; seen.add(k); return true; })
     .slice(0, 9);
 
-  function editPrice(i, value) {
-    setPrestations((list) => list.map((p, j) => (j === i ? { ...p, prix: value } : p)));
+  const [picked, setPicked] = useState({});
+
+  function editPrice(i, vi, value) {
+    const n = value === '' ? null : Number(String(value).replace(',', '.').replace(/[^0-9.]/g, ''));
+    setPrestations((list) =>
+      list.map((p, j) =>
+        j === i ? { ...p, variantes: p.variantes.map((v, k) => (k === vi ? { ...v, prix: Number.isFinite(n) ? n : null } : v)) } : p
+      )
+    );
   }
 
   return (
@@ -130,19 +137,54 @@ function Preview({ data, onBack }) {
             <p className="note">Lu dans tes stories « Tarif ». Vérifie avant de publier.</p>
           )}
           <ul className="presta">
-            {prestations.map((p, i) => (
-              <li key={i} className="card">
-                <div>
-                  <strong>{p.nom}</strong>
-                  {p.duree && <span className="muted"> · {p.duree}</span>}
-                </div>
-                <label className="price">
-                  <span className="sr-only">Prix de {p.nom}</span>
-                  <input value={p.prix || ''} placeholder="Prix ?" onChange={(e) => editPrice(i, e.target.value)} />
-                </label>
-              </li>
-            ))}
+            {prestations.map((p, i) => {
+              const vi = picked[i] ?? 0;
+              const v = p.variantes[vi] || { nom: 'Standard', prix: null };
+              return (
+                <li key={i} className="card offer">
+                  <div className="offer-head">
+                    <div>
+                      <strong>{p.nom}</strong>
+                      {p.duree && <span className="muted"> · {p.duree}</span>}
+                    </div>
+                    {v.surDevis ? (
+                      <span className="devis">Sur devis</span>
+                    ) : (
+                      <label className="price">
+                        <span className="sr-only">Prix de {p.nom} {v.nom}</span>
+                        <input value={v.prix ?? ''} placeholder="Prix ?" inputMode="decimal" onChange={(e) => editPrice(i, vi, e.target.value)} />
+                        <span aria-hidden="true">€</span>
+                      </label>
+                    )}
+                  </div>
+                  {p.variantes.length > 1 && (
+                    <div className="variants" role="group" aria-label={`Finition pour ${p.nom}`}>
+                      {p.variantes.map((x, k) => (
+                        <button key={k} type="button" aria-pressed={k === vi} onClick={() => setPicked((s) => ({ ...s, [i]: k }))}>
+                          {x.nom}{x.prix != null ? ` · ${x.prix} €` : x.surDevis ? ' · devis' : ''}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
+          {data.options?.length > 0 && (
+            <div className="options">
+              <h3>Options</h3>
+              <ul>
+                {data.options.map((o, i) => (
+                  <li key={i}><span>{o.nom}</span><strong>{o.prix != null ? `+${o.prix} €` : '—'}</strong></li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {data.notes?.length > 0 && (
+            <ul className="conditions">
+              {data.notes.map((n, i) => <li key={i}>{n}</li>)}
+            </ul>
+          )}
           {data.tarifImages.length > 0 && (
             <button type="button" className="ghost small" onClick={() => setShowTarifs((v) => !v)}>
               {showTarifs ? 'Masquer' : 'Voir'} tes stories « Tarif » ({data.tarifImages.length})

@@ -1,6 +1,6 @@
 import { runActor } from '../../../lib/apify';
 import { parseInstagramInput, proxied } from '../../../lib/instagram';
-import { readPricesFromImages, guessFromCaptions } from '../../../lib/prestations';
+import { readOffersFromImages, guessFromCaptions } from '../../../lib/prestations';
 
 export const maxDuration = 60;
 export const dynamic = 'force-dynamic';
@@ -53,11 +53,11 @@ export async function POST(req) {
     const avantApres = storyImgs(pick(AVANT_APRES)).slice(0, 12).map(proxied);
 
     // 3. Prestations : lecture IA des stories tarifs, sinon déduction depuis les légendes.
-    let prestations = await readPricesFromImages(tarifRaw).catch(() => null);
+    let offers = await readOffersFromImages(tarifRaw).catch(() => null);
     let source = 'ia';
-    if (!prestations?.length) {
-      prestations = guessFromCaptions([...posts.map((x) => x.caption), ...rows.map((h) => h.title || ''), featured?.caption || '']);
-      source = prestations.length ? 'legendes' : 'aucune';
+    if (!offers) {
+      offers = guessFromCaptions([...posts.map((x) => x.caption), ...rows.map((h) => h.title || ''), featured?.caption || '']);
+      source = offers.prestations.length ? 'legendes' : 'aucune';
     }
 
     return Response.json({
@@ -73,7 +73,9 @@ export async function POST(req) {
       tarifImages: tarifRaw.map(proxied),
       highlightTitles: rows.map((h) => h.title).filter(Boolean),
       highlightsError: Array.isArray(highlights) ? null : highlights.error,
-      prestations,
+      prestations: offers.prestations,
+      options: offers.options,
+      notes: offers.notes,
       prestationsSource: source,
     });
   } catch (e) {

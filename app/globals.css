@@ -50,3 +50,16 @@ section h2 { font-family: var(--head); font-size: 22px; margin: 0 0 12px; }
 .foot { margin-top: 28px; text-align: center; }
 .paywall { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 14px; padding: 14px 16px; background: #2A1E19; color: #F7F1EC; font-size: 14px; flex-wrap: wrap; }
 .paywall button { min-height: 44px; padding: 0 22px; border-radius: 22px; border: 0; background: #F7F1EC; color: #2A1E19; font-weight: 600; }
+
+.offer { flex-direction: column; align-items: stretch; }
+.offer-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.price { display: flex; align-items: center; gap: 2px; font-weight: 600; }
+.devis { font-weight: 600; color: var(--muted); }
+.variants { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.variants button { min-height: 40px; padding: 0 12px; border-radius: 20px; border: 1px solid var(--muted); background: transparent; color: var(--ink); font-size: 13px; }
+.variants button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.options { margin-top: 16px; background: var(--card); border-radius: var(--radius); padding: 14px 16px; }
+.options h3 { margin: 0 0 8px; font-size: 15px; }
+.options ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.options li { display: flex; justify-content: space-between; gap: 12px; }
+.conditions { margin: 12px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
