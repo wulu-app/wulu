@@ -56,7 +56,7 @@ export async function POST(req) {
     let prestations = await readPricesFromImages(tarifRaw).catch(() => null);
     let source = 'ia';
     if (!prestations?.length) {
-      prestations = guessFromCaptions(posts.map((x) => x.caption));
+      prestations = guessFromCaptions([...posts.map((x) => x.caption), ...rows.map((h) => h.title || ''), featured?.caption || '']);
       source = prestations.length ? 'legendes' : 'aucune';
     }
 

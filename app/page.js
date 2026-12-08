@@ -88,7 +88,11 @@ function Preview({ data, onBack }) {
     '--bg': t.bg, '--card': t.card, '--ink': t.ink, '--muted': t.muted,
     '--accent': t.accent, '--on-accent': t.onAccent, '--head': t.head, '--radius': t.radius,
   };
-  const gallery = [data.featured, ...data.posts].filter(Boolean).slice(0, 9);
+  const seen = new Set();
+  const gallery = [data.featured, ...data.posts]
+    .filter(Boolean)
+    .filter((g) => { const k = (g.caption || '') + '|' + (g.img || '').split('%3F')[0]; if (seen.has(k)) return false; seen.add(k); return true; })
+    .slice(0, 9);
 
   function editPrice(i, value) {
     setPrestations((list) => list.map((p, j) => (j === i ? { ...p, prix: value } : p)));
