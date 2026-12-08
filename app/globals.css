@@ -63,3 +63,61 @@ section h2 { font-family: var(--head); font-size: 22px; margin: 0 0 12px; }
 .options ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
 .options li { display: flex; justify-content: space-between; gap: 12px; }
 .conditions { margin: 12px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+
+/* ===== Thème Glass ===== */
+.glass-page { position: relative; min-height: 100vh; padding: 14px 14px 110px; color: #3A1530; overflow-x: hidden; }
+.glass-bg { position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(251,231,241,.55), rgba(251,231,241,.85)), var(--hero) center/cover no-repeat; filter: blur(14px) saturate(1.15); transform: scale(1.1); }
+.glass-top { max-width: 480px; margin: 0 auto 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.glass-top .themes button { border-color: rgba(58,21,48,.35); color: #3A1530; background: rgba(255,255,255,.45); }
+.glass-top .themes button[aria-pressed='true'] { background: #B8306F; border-color: #B8306F; color: #fff; }
+.glass-round { width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,.7); background: rgba(255,255,255,.55); backdrop-filter: blur(12px); display: grid; place-items: center; color: #3A1530; }
+.glass-col { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.glass-card { background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.75); border-radius: 28px; padding: 18px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 10px 30px rgba(120,30,80,.10); }
+.glass-card h2 { margin: 0 0 12px; font-size: 17px; font-weight: 600; }
+.glass-hero { text-align: center; padding: 26px 18px 22px; border-radius: 32px; background: rgba(255,255,255,.38); border: 1px solid rgba(255,255,255,.7); backdrop-filter: blur(16px); }
+.glass-logo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; margin: 0 auto 6px; border: 3px solid #fff; }
+.neon { margin: 0; font-family: Sacramento, cursive; font-weight: 400; font-size: 56px; line-height: 1.1; color: #B8306F; text-shadow: 0 0 10px rgba(255,140,200,.65), 0 0 22px rgba(255,120,190,.45); }
+.glass-title { margin: 6px 0 0; font-size: 26px; font-weight: 600; }
+.glass-sub { margin: 6px 0 0; font-size: 14px; color: #5C3550; line-height: 1.5; }
+.glass-cta { margin-top: 16px; min-height: 52px; padding: 0 34px; border: 0; border-radius: 26px; background: #B8306F; color: #fff; font-weight: 600; font-size: 16px; box-shadow: 0 8px 20px rgba(184,48,111,.35); }
+.glass-cta.wide { width: 100%; margin-top: 4px; }
+.glass-cta:disabled { background: #B9A1AE; box-shadow: none; }
+.glass-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.glass-row { width: 100%; min-height: 60px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 18px; border: 1px solid rgba(255,255,255,.8); background: rgba(255,255,255,.7); color: #3A1530; text-align: left; }
+.glass-row strong { display: block; font-size: 15px; }
+.glass-row small { display: block; font-size: 12px; color: #6E4A60; margin-top: 2px; }
+.glass-price { font-weight: 600; white-space: nowrap; color: #8C1F55; }
+.glass-note { margin: 12px 0 0; font-size: 12px; color: #6E4A60; }
+.glass-note.center { text-align: center; }
+.glass-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.glass-grid.inspo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.glass-tile { position: relative; padding: 0; border: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 1; background: rgba(255,255,255,.5); }
+.glass-grid.inspo .glass-tile { aspect-ratio: 4/5; }
+.glass-tile img { width: 100%; height: 100%; object-fit: cover; }
+.glass-tile > span { position: absolute; left: 6px; bottom: 6px; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 12px; background: rgba(255,255,255,.85); color: #3A1530; }
+.glass-tile .plus { left: auto; right: 8px; bottom: 8px; width: 32px; height: 32px; padding: 0; border-radius: 16px; display: grid; place-items: center; font-size: 18px; }
+.glass-tile.on { outline: 3px solid #B8306F; outline-offset: -3px; }
+.glass-tile.on .plus { background: #B8306F; color: #fff; }
+.glass-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.glass-chips.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+.glass-chips button { flex: none; min-height: 42px; padding: 0 16px; border-radius: 21px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.6); color: #3A1530; font-size: 14px; }
+.glass-chips button[aria-pressed='true'] { background: #B8306F; border-color: #B8306F; color: #fff; }
+.glass-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; }
+.glass-check input { width: 20px; height: 20px; accent-color: #B8306F; }
+.glass-check span { flex: 1; }
+.glass-foot { text-align: center; font-size: 12px; color: #5C3550; }
+.recap { display: flex; flex-direction: column; gap: 16px; }
+.recap-head { display: flex; gap: 14px; align-items: center; }
+.recap-img { width: 104px; height: 104px; border-radius: 22px; object-fit: cover; flex: none; }
+.recap-head > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pill { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 12px; background: #fff; color: #3A1530; }
+.recap-name { font-size: 17px; }
+.recap-head small { color: #6E4A60; font-size: 12px; }
+.recap-pro { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 13px; }
+.recap-pro img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.recap-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(58,21,48,.12); }
+.recap-row small { display: block; font-size: 12px; color: #6E4A60; margin-bottom: 6px; }
+.recap-row strong { display: block; }
+.stack { display: flex; }
+.stack img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-left: -8px; }
+.stack img:first-child { margin-left: 0; }

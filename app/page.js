@@ -1,8 +1,10 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { readOffersInBrowser } from '../lib/ocr-offers';
+import GlassSite from './GlassSite';
 
 const THEMES = {
+  glass: { label: 'Glass', bg: '#FBE7F1', card: '#FFFFFF', ink: '#3A1530', muted: '#6E4A60', accent: '#B8306F', onAccent: '#FFFFFF', head: 'Sacramento, cursive', radius: '28px' },
   clean: { label: 'Clean girl', bg: '#F7F1EC', card: '#FFFFFF', ink: '#2A1E19', muted: '#6E5D55', accent: '#2A1E19', onAccent: '#F7F1EC', head: 'Fraunces, serif', radius: '18px' },
   y2k: { label: 'Y2K', bg: '#FCE8F3', card: '#FFFFFF', ink: '#3B0A2A', muted: '#7A3D63', accent: '#C2187A', onAccent: '#FFFFFF', head: '"Space Grotesk", sans-serif', radius: '24px' },
   luxe: { label: 'Luxe', bg: '#111010', card: '#1C1A19', ink: '#F3EBDD', muted: '#BFB3A2', accent: '#D4B074', onAccent: '#111010', head: '"Playfair Display", serif', radius: '6px' },
@@ -81,7 +83,7 @@ export default function Home() {
 }
 
 function Preview({ data, onBack }) {
-  const [themeKey, setThemeKey] = useState('clean');
+  const [themeKey, setThemeKey] = useState('glass');
   const [prestations, setPrestations] = useState(data.prestations || []);
   const [options, setOptions] = useState(data.options || []);
   const [notes, setNotes] = useState(data.notes || []);
@@ -107,6 +109,7 @@ function Preview({ data, onBack }) {
     return () => { cancelled = true; };
   }, [data]);
   const [showTarifs, setShowTarifs] = useState(false);
+  const [picked, setPicked] = useState({});
   const t = THEMES[themeKey];
   const style = {
     '--bg': t.bg, '--card': t.card, '--ink': t.ink, '--muted': t.muted,
@@ -118,7 +121,25 @@ function Preview({ data, onBack }) {
     .filter((g) => { const k = (g.caption || '') + '|' + (g.img || '').split('%3F')[0]; if (seen.has(k)) return false; seen.add(k); return true; })
     .slice(0, 9);
 
-  const [picked, setPicked] = useState({});
+  const themeButtons = (
+    <div className="themes" role="group" aria-label="Style de la page">
+      {Object.entries(THEMES).map(([k, th]) => (
+        <button key={k} type="button" aria-pressed={k === themeKey} onClick={() => setThemeKey(k)}>{th.label}</button>
+      ))}
+    </div>
+  );
+  if (themeKey === 'glass') {
+    return (
+      <>
+        <GlassSite data={data} prestations={prestations} options={options} notes={notes} gallery={gallery} onBack={onBack} themeSwitcher={themeButtons} />
+        <div className="paywall">
+          <span>Aperçu Wulu · publie ta page pour 10 €/mois</span>
+          <button type="button">Publier</button>
+        </div>
+      </>
+    );
+  }
+
 
   function editPrice(i, vi, value) {
     const n = value === '' ? null : Number(String(value).replace(',', '.').replace(/[^0-9.]/g, ''));
@@ -260,7 +281,7 @@ function Preview({ data, onBack }) {
       </div>
 
       <div className="paywall">
-        <span>Aperçu Wulu · publie ta page pour 9,99 €/mois</span>
+        <span>Aperçu Wulu · publie ta page pour 10 €/mois</span>
         <button type="button">Publier</button>
       </div>
     </div>
