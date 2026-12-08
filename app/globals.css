@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; }
+img { display: block; max-width: 100%; }
+button { font: inherit; cursor: pointer; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Landing */
+.landing { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #F7F1EC; color: #2A1E19; padding: 24px; }
+.landing-inner { max-width: 560px; width: 100%; }
+.eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8A5446; }
+.landing h1 { margin: 0; font-family: Fraunces, serif; font-weight: 600; font-size: clamp(32px, 6vw, 48px); line-height: 1.08; }
+.sub { font-size: 17px; color: #6E5D55; margin: 16px 0 28px; }
+.field { display: flex; gap: 8px; flex-wrap: wrap; }
+.field input { flex: 1 1 260px; min-height: 52px; padding: 0 18px; border-radius: 26px; border: 1px solid #CBB9AE; font-size: 16px; background: #fff; }
+.field button { min-height: 52px; padding: 0 24px; border-radius: 26px; border: 0; background: #2A1E19; color: #F7F1EC; font-weight: 600; }
+.field button:disabled { background: #8E807A; }
+.loading { margin-top: 18px; font-weight: 500; }
+.error { margin-top: 18px; color: #A1281C; font-weight: 500; }
+.fine { margin-top: 40px; font-size: 12px; color: #6E5D55; }
+
+/* Aperçu */
+.page { min-height: 100vh; background: var(--bg); color: var(--ink); padding: 16px 16px 96px; transition: background .3s; }
+.toolbar { max-width: 480px; margin: 0 auto 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+.themes { display: flex; gap: 6px; flex-wrap: wrap; }
+.themes button, .ghost { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 14px; }
+.themes button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.ghost.small { margin-top: 10px; }
+.phone { max-width: 480px; margin: 0 auto; }
+.hero { text-align: center; padding: 16px 0 8px; }
+.logo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 auto 14px; border: 3px solid var(--card); }
+.hero h1 { margin: 0; font-family: var(--head); font-size: 32px; font-weight: 600; }
+.handle { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.bio { margin: 12px auto 0; max-width: 360px; line-height: 1.5; }
+.cta { display: inline-flex; align-items: center; justify-content: center; margin-top: 18px; min-height: 50px; padding: 0 36px; border-radius: 25px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+section { margin-top: 32px; }
+section h2 { font-family: var(--head); font-size: 22px; margin: 0 0 12px; }
+.note { margin: -4px 0 12px; font-size: 13px; color: var(--muted); }
+.presta { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.card { background: var(--card); border-radius: var(--radius); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.price input { width: 92px; min-height: 40px; text-align: right; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ink); font-weight: 600; font-size: 15px; }
+.price input:focus, .price input:placeholder-shown { border-color: var(--muted); }
+.stories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-top: 10px; }
+.stories img { width: 120px; height: 213px; flex: none; object-fit: cover; border-radius: 12px; background: var(--card); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.grid figure { margin: 0; position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 10px; background: var(--card); }
+.grid img { width: 100%; height: 100%; object-fit: cover; }
+.want { position: absolute; left: 6px; bottom: 6px; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 10px; background: rgba(255,255,255,.88); color: #2A1E19; text-decoration: none; }
+.foot { margin-top: 28px; text-align: center; }
+.paywall { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: center; gap: 14px; padding: 14px 16px; background: #2A1E19; color: #F7F1EC; font-size: 14px; flex-wrap: wrap; }
+.paywall button { min-height: 44px; padding: 0 22px; border-radius: 22px; border: 0; background: #F7F1EC; color: #2A1E19; font-weight: 600; }
