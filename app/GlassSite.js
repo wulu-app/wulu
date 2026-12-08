@@ -73,7 +73,7 @@ export default function GlassSite({ data, prestations, options, notes, gallery, 
         <div className="glass-col">
           <header className="glass-hero">
             {data.logo && <img className="glass-logo" src={data.logo} alt={`Logo de ${data.name}`} />}
-            <h1 className="neon">{data.name}</h1>
+            <h1 className="neon">{(data.name || '').toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase())}</h1>
             <p className="glass-sub">{data.bio || `@${data.username}`}</p>
             <button type="button" className="glass-cta" onClick={() => setStep(1)}>Réserver</button>
           </header>
